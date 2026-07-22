@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="A clean, responsive and accessible BMI calculator built with HTML, CSS and JavaScript."
+    >
+
+    <title>BMI Calculator</title>
+
+    <link rel="icon" type="image/svg+xml" href="./public/bmi-logo.svg">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <main class="page-shell">
+        <section class="calculator-card" aria-labelledby="pageTitle">
+            <header class="app-header">
+                <div class="header-actions">
+                    <button
+                        class="icon-button"
+                        id="themeButton"
+                        type="button"
+                        aria-label="Switch theme"
+                        title="Switch theme"
+                    >
+                        <span id="themeIcon" aria-hidden="true">☾</span>
+                    </button>
+                </div>
+
+                <div class="logo-box">
+                    <img
+                        src="./public/bmi-logo.svg"
+                        alt="BMI calculator logo"
+                    >
+                </div>
+
+                <h1 id="pageTitle">BMI Calculator</h1>
+                <p>
+                    Enter your height and weight to calculate your
+                    Body Mass Index.
+                </p>
+            </header>
+
+            <form id="bmiForm" novalidate>
+                <div class="form-group">
+                    <label for="height">Height</label>
+
+                    <div class="input-shell" id="heightShell">
+                        <input
+                            id="height"
+                            name="height"
+                            type="number"
+                            inputmode="decimal"
+                            min="50"
+                            max="300"
+                            step="0.1"
+                            placeholder="Enter your height"
+                            autocomplete="off"
+                            aria-describedby="heightError"
+                        >
+                        <span class="unit">cm</span>
+                    </div>
+
+                    <small
+                        id="heightError"
+                        class="error-message"
+                        aria-live="polite"
+                    ></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="weight">Weight</label>
+
+                    <div class="input-shell" id="weightShell">
+                        <input
+                            id="weight"
+                            name="weight"
+                            type="number"
+                            inputmode="decimal"
+                            min="10"
+                            max="500"
+                            step="0.1"
+                            placeholder="Enter your weight"
+                            autocomplete="off"
+                            aria-describedby="weightError"
+                        >
+                        <span class="unit">kg</span>
+                    </div>
+
+                    <small
+                        id="weightError"
+                        class="error-message"
+                        aria-live="polite"
+                    ></small>
+                </div>
+
+                <div class="button-row">
+                    <button class="button button-primary" type="submit">
+                        Calculate BMI
+                    </button>
+
+                    <button
+                        class="button button-secondary"
+                        id="resetButton"
+                        type="button"
+                    >
+                        Reset
+                    </button>
+                </div>
+            </form>
+
+            <section
+                class="result-panel hidden"
+                id="resultPanel"
+                aria-live="polite"
+                aria-labelledby="resultHeading"
+            >
+                <p id="resultHeading" class="result-label">Your BMI is</p>
+
+                <p class="bmi-number" id="bmiNumber">0.00</p>
+
+                <p class="category-badge" id="categoryBadge"></p>
+
+                <p class="result-description" id="resultDescription"></p>
+
+                <div class="gauge" aria-label="BMI range indicator">
+                    <div class="gauge-track">
+                        <span class="gauge-section underweight-section"></span>
+                        <span class="gauge-section normal-section"></span>
+                        <span class="gauge-section overweight-section"></span>
+                        <span class="gauge-section obese-section"></span>
+
+                        <span
+                            class="gauge-marker"
+                            id="gaugeMarker"
+                            aria-hidden="true"
+                        ></span>
+                    </div>
+
+                    <div class="gauge-labels">
+                        <span>Under</span>
+                        <span>Normal</span>
+                        <span>Over</span>
+                        <span>Obese</span>
+                    </div>
+                </div>
+
+                <div class="healthy-range">
+                    <span>Healthy weight range for this height</span>
+                    <strong id="healthyRange">—</strong>
+                </div>
+
+                <button
+                    class="text-button"
+                    id="copyButton"
+                    type="button"
+                >
+                    Copy result
+                </button>
+            </section>
+
+            <section class="guide-section" aria-labelledby="guideTitle">
+                <div class="section-heading">
+                    <h2 id="guideTitle">BMI Categories</h2>
+                    <span>Adult ranges</span>
+                </div>
+
+                <div class="category-grid">
+                    <article class="category-item">
+                        <span class="category-dot dot-underweight"></span>
+                        <div>
+                            <strong>Underweight</strong>
+                            <span>Below 18.5</span>
+                        </div>
+                    </article>
+
+                    <article class="category-item">
+                        <span class="category-dot dot-normal"></span>
+                        <div>
+                            <strong>Normal Weight</strong>
+                            <span>18.5 – 24.9</span>
+                        </div>
+                    </article>
+
+                    <article class="category-item">
+                        <span class="category-dot dot-overweight"></span>
+                        <div>
+                            <strong>Overweight</strong>
+                            <span>25 – 29.9</span>
+                        </div>
+                    </article>
+
+                    <article class="category-item">
+                        <span class="category-dot dot-obese"></span>
+                        <div>
+                            <strong>Obese</strong>
+                            <span>30 or above</span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="history-section" aria-labelledby="historyTitle">
+                <div class="section-heading">
+                    <h2 id="historyTitle">Recent Calculations</h2>
+
+                    <button
+                        class="text-button danger-text hidden"
+                        id="clearHistoryButton"
+                        type="button"
+                    >
+                        Clear history
+                    </button>
+                </div>
+
+                <p class="empty-history" id="emptyHistory">
+                    Your last five calculations will appear here.
+                </p>
+
+                <div class="history-list" id="historyList"></div>
+            </section>
+
+            <footer class="disclaimer">
+                BMI is a general screening measure. It is not a medical
+                diagnosis or a substitute for professional advice.
+            </footer>
+        </section>
+    </main>
+
+    <div
+        class="toast hidden"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
