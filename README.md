@@ -1,3 +1,5 @@
+[![Live Demo](https://img.shields.io/badge/Live_Demo-View_Here-blue?style=for-the-badge)](https://mrajnish013-s.github.io/bmi-calculator-pro/)
+
 # BMI Calculator
 
 A clean, responsive and accessible BMI (Body Mass Index) Calculator
